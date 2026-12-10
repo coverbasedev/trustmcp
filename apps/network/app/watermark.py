@@ -64,10 +64,8 @@ def stamp_pdf(data: bytes, tiled_text: str, footer_text: str | None = None) -> b
             c.save()
             buf.seek(0)
 
-            # Merge the page content ON TOP of the watermark so the stamp sits behind it.
-            backdrop = PdfReader(buf).pages[0]
-            backdrop.merge_page(page)
-            writer.add_page(backdrop)
+            # Keep the source page (rotation, boxes) and merge the stamp beneath its content.
+            writer.add_page(page).merge_page(PdfReader(buf).pages[0], over=False)
         out = io.BytesIO()
         writer.write(out)
         return out.getvalue()

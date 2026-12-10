@@ -47,7 +47,7 @@ importers:
         version: 15.5.19(@mdx-js/loader@3.1.1(webpack@5.107.2(postcss@8.5.15)))(@mdx-js/react@3.1.1(@types/react@19.2.17)(react@19.2.7))
       next:
         specifier: '>=15.5.29 <16'
-        version: 15.5.29(@babel/core@7.29.17)(@opentelemetry/api@1.9.1)(@playwright/test@1.60.0)(@types/node@22.19.20)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
+        version: 15.5.29(@babel/core@7.29.17)(@opentelemetry/api@1.9.1)(@playwright/test@1.66.0)(@types/node@22.19.20)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
       react:
         specifier: ^19.0.0
         version: 19.2.7
@@ -93,22 +93,22 @@ importers:
         version: 2.11.3(@prisma/client@6.19.3(prisma@6.19.3(typescript@5.9.3))(typescript@5.9.3))(nodemailer@7.0.13)
       '@browserbasehq/stagehand':
         specifier: ^3.5.0
-        version: 3.5.0(playwright-core@1.60.0)(zod@3.25.76)
+        version: 3.5.0(playwright-core@1.66.0)(zod@3.25.76)
       '@prisma/client':
         specifier: ^6.1.0
         version: 6.19.3(prisma@6.19.3(typescript@5.9.3))(typescript@5.9.3)
       '@sentry/nextjs':
         specifier: '>=10.75.2 <11'
-        version: 10.75.2(@opentelemetry/core@2.12.0(@opentelemetry/api@1.9.1))(@opentelemetry/sdk-trace-base@2.12.0(@opentelemetry/api@1.9.1))(next@15.5.29(@babel/core@7.29.17)(@opentelemetry/api@1.9.1)(@playwright/test@1.60.0)(@types/node@22.19.20)(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(react@19.2.7)(webpack@5.107.2(lightningcss@1.33.0)(postcss@8.5.15))
+        version: 10.75.2(@opentelemetry/core@2.12.0(@opentelemetry/api@1.9.1))(@opentelemetry/sdk-trace-base@2.12.0(@opentelemetry/api@1.9.1))(next@15.5.29(@babel/core@7.29.17)(@opentelemetry/api@1.9.1)(@playwright/test@1.66.0)(@types/node@22.19.20)(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(react@19.2.7)(webpack@5.107.2(lightningcss@1.33.0)(postcss@8.5.15))
       '@trustmcp/sdk':
         specifier: workspace:*
         version: link:../../packages/trustmcp-sdk
       next:
         specifier: '>=15.5.29 <16'
-        version: 15.5.29(@babel/core@7.29.17)(@opentelemetry/api@1.9.1)(@playwright/test@1.60.0)(@types/node@22.19.20)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
+        version: 15.5.29(@babel/core@7.29.17)(@opentelemetry/api@1.9.1)(@playwright/test@1.66.0)(@types/node@22.19.20)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
       next-auth:
         specifier: '>=5.0.0-beta.32'
-        version: 5.0.0-beta.32(next@15.5.29(@babel/core@7.29.17)(@opentelemetry/api@1.9.1)(@playwright/test@1.60.0)(@types/node@22.19.20)(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(nodemailer@7.0.13)(react@19.2.7)
+        version: 5.0.0-beta.32(next@15.5.29(@babel/core@7.29.17)(@opentelemetry/api@1.9.1)(@playwright/test@1.66.0)(@types/node@22.19.20)(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(nodemailer@7.0.13)(react@19.2.7)
       nodemailer:
         specifier: ^7.0.7
         version: 7.0.13
@@ -129,8 +129,8 @@ importers:
         version: 3.25.76
     devDependencies:
       '@playwright/test':
-        specifier: ^1.49.1
-        version: 1.60.0
+        specifier: '>=1.61.0'
+        version: 1.66.0
       '@types/node':
         specifier: ^22.10.5
         version: 22.19.20
@@ -961,9 +961,9 @@ packages:
   '@pinojs/redact@0.4.0':
     resolution: {integrity: sha512-k2ENnmBugE/rzQfEcdWHcCY+/FM3VLzH9cYEsbdsoqrvzAKRhUZeRNhAZvB8OitQJ1TBed3yqWtdjzS6wJKBwg==}
 
-  '@playwright/test@1.60.0':
-    resolution: {integrity: sha512-O71yZIbAh/PxDMNGns37GHBIfrVkEVyn+AXyIa5dOTfb4/xNvRWV+Vv/NMbNCtODB/pO7vLlF2OTmMVLhmr7Ag==}
-    engines: {node: '>=18'}
+  '@playwright/test@1.66.0':
+    resolution: {integrity: sha512-P+EWb/ZNUIcVi5ohPAEZaNk1udV7Q+aW+AuQ4P2QKKOrU90AGjBL4TV0zZKNTON7KkEX6i7OQJisgwIqfozbAw==}
+    engines: {node: '>=20'}
     hasBin: true
 
   '@posthog/core@1.30.10':
@@ -1495,6 +1495,9 @@ packages:
   '@smithy/core@3.24.6':
     resolution: {integrity: sha512-wBXDRup6UU97VKyaiRo8AssnfStPtG0oAAfpq/bC0a1YYau8pM86YB4kM6ccoVi1mS8l/UHbn9oDM+7uozr/ug==}
     engines: {node: '>=18.0.0'}
+    deprecated: |-
+      Deprecated due to a bug in custom logger data redaction. Upgrade to the latest version. If you used a custom logger with this
+        version, review your logs and rotate any credentials or other secrets. See https://github.com/aws/aws-sdk-js-v3/issues/8393.
 
   '@smithy/eventstream-codec@4.3.6':
     resolution: {integrity: sha512-Ussyv240JxwQP8AmkYdm26wGP/1I8QmIv0ZosgDJDlSzD73FEdj1BOpXMc06VrxX5KxTKhadFNomT2SWutUnpg==}
@@ -2348,11 +2351,6 @@ packages:
     resolution: {integrity: sha512-Rx/WycZ60HOaqLKAi6cHRKKI7zxWbJ31MhntmtwMoaTeF7XFH9hhBp8vITaMidfljRQ6eYWCKkaTK+ykVJHP2A==}
     engines: {node: '>= 0.8'}
 
-  fsevents@2.3.2:
-    resolution: {integrity: sha512-xiqMQR4xAeHTuB9uWm+fFRcIOgKBMiOBP+eXiyT7jsgVCq1bkVygt00oASowB7EdtpOHaaPgKt812P9ab+DDKA==}
-    engines: {node: ^8.16.0 || ^10.6.0 || >=11.0.0}
-    os: [darwin]
-
   fsevents@2.3.3:
     resolution: {integrity: sha512-5xoDfX+fL7faATnagmWPpbFtwh/R77WmMMqqHGS65C3vvB0YHrgF+B1YmZ3441tMj5n63k0212XNoJwzlhffQw==}
     engines: {node: ^8.16.0 || ^10.6.0 || >=11.0.0}
@@ -3174,14 +3172,14 @@ packages:
   pkg-types@2.3.1:
     resolution: {integrity: sha512-y+ichcgc2LrADuhLNAx8DFjVfgz91pRxfZdI3UDhxHvcVEZsenLO+7XaU5vOp0u/7V/wZ+plyuQxtrDlZJ+yeg==}
 
-  playwright-core@1.60.0:
-    resolution: {integrity: sha512-9bW6zvX/m0lEbgTKJ6YppOKx8H3VOPBMOCFh2irXFOT4BbHgrx5hPjwJYLT40Lu+4qtD36qKc/Hn56StUW57IA==}
-    engines: {node: '>=18'}
+  playwright-core@1.66.0:
+    resolution: {integrity: sha512-VjAtmvoI0E5oNYeas7l4sVNybr2Q0fW67YLQGdXQgYvG4YV2DivtSDRaKnVuJuRYhqE6lBs/Mbq7B0FELupSjA==}
+    engines: {node: '>=20'}
     hasBin: true
 
-  playwright@1.60.0:
-    resolution: {integrity: sha512-hheHdokM8cdqCb0lcE3s+zT4t4W+vvjpGxsZlDnikarzx8tSzMebh3UiFtgqwFwnTnjYQcsyMF8ei2mCO/tpeA==}
-    engines: {node: '>=18'}
+  playwright@1.66.0:
+    resolution: {integrity: sha512-GG19jftmeefQi14e+ovv4xQP+ZSZubqV7ZMcszvP27vE9Ke2SX/RlwmToHvq+IWCTZnidHuEWgdG3j8tqgwTfg==}
+    engines: {node: '>=20'}
     hasBin: true
 
   postcss-import@15.1.0:
@@ -4284,7 +4282,7 @@ snapshots:
     transitivePeerDependencies:
       - encoding
 
-  '@browserbasehq/stagehand@3.5.0(playwright-core@1.60.0)(zod@3.25.76)':
+  '@browserbasehq/stagehand@3.5.0(playwright-core@1.66.0)(zod@3.25.76)':
     dependencies:
       '@ai-sdk/provider': 2.0.3
       '@anthropic-ai/sdk': 0.39.0
@@ -4318,7 +4316,7 @@ snapshots:
       bufferutil: 4.1.0
       chrome-launcher: 1.2.1
       ollama-ai-provider-v2: 1.5.5(zod@3.25.76)
-      playwright-core: 1.60.0
+      playwright-core: 1.66.0
     transitivePeerDependencies:
       - '@cfworker/json-schema'
       - encoding
@@ -4717,9 +4715,9 @@ snapshots:
 
   '@pinojs/redact@0.4.0': {}
 
-  '@playwright/test@1.60.0':
+  '@playwright/test@1.66.0':
     dependencies:
-      playwright: 1.60.0
+      playwright: 1.66.0
 
   '@posthog/core@1.30.10':
     dependencies:
@@ -5058,7 +5056,7 @@ snapshots:
     dependencies:
       '@sentry/core': 10.75.2
 
-  '@sentry/nextjs@10.75.2(@opentelemetry/core@2.12.0(@opentelemetry/api@1.9.1))(@opentelemetry/sdk-trace-base@2.12.0(@opentelemetry/api@1.9.1))(next@15.5.29(@babel/core@7.29.17)(@opentelemetry/api@1.9.1)(@playwright/test@1.60.0)(@types/node@22.19.20)(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(react@19.2.7)(webpack@5.107.2(lightningcss@1.33.0)(postcss@8.5.15))':
+  '@sentry/nextjs@10.75.2(@opentelemetry/core@2.12.0(@opentelemetry/api@1.9.1))(@opentelemetry/sdk-trace-base@2.12.0(@opentelemetry/api@1.9.1))(next@15.5.29(@babel/core@7.29.17)(@opentelemetry/api@1.9.1)(@playwright/test@1.66.0)(@types/node@22.19.20)(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(react@19.2.7)(webpack@5.107.2(lightningcss@1.33.0)(postcss@8.5.15))':
     dependencies:
       '@opentelemetry/api': 1.9.1
       '@rollup/plugin-commonjs': 28.0.1(rollup@4.70.2)
@@ -5072,7 +5070,7 @@ snapshots:
       '@sentry/server-utils': 10.75.2
       '@sentry/vercel-edge': 10.75.2
       '@sentry/webpack-plugin': 5.4.1(rollup@4.70.2)(webpack@5.107.2(lightningcss@1.33.0)(postcss@8.5.15))
-      next: 15.5.29(@babel/core@7.29.17)(@opentelemetry/api@1.9.1)(@playwright/test@1.60.0)(@types/node@22.19.20)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
+      next: 15.5.29(@babel/core@7.29.17)(@opentelemetry/api@1.9.1)(@playwright/test@1.66.0)(@types/node@22.19.20)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
       rollup: 4.70.2
       stacktrace-parser: 0.1.11
     transitivePeerDependencies:
@@ -6062,9 +6060,6 @@ snapshots:
 
   fresh@2.0.0: {}
 
-  fsevents@2.3.2:
-    optional: true
-
   fsevents@2.3.3:
     optional: true
 
@@ -6926,15 +6921,15 @@ snapshots:
 
   neo-async@2.6.2: {}
 
-  next-auth@5.0.0-beta.32(next@15.5.29(@babel/core@7.29.17)(@opentelemetry/api@1.9.1)(@playwright/test@1.60.0)(@types/node@22.19.20)(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(nodemailer@7.0.13)(react@19.2.7):
+  next-auth@5.0.0-beta.32(next@15.5.29(@babel/core@7.29.17)(@opentelemetry/api@1.9.1)(@playwright/test@1.66.0)(@types/node@22.19.20)(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(nodemailer@7.0.13)(react@19.2.7):
     dependencies:
       '@auth/core': 0.41.3(nodemailer@7.0.13)
-      next: 15.5.29(@babel/core@7.29.17)(@opentelemetry/api@1.9.1)(@playwright/test@1.60.0)(@types/node@22.19.20)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
+      next: 15.5.29(@babel/core@7.29.17)(@opentelemetry/api@1.9.1)(@playwright/test@1.66.0)(@types/node@22.19.20)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
       react: 19.2.7
     optionalDependencies:
       nodemailer: 7.0.13
 
-  next@15.5.29(@babel/core@7.29.17)(@opentelemetry/api@1.9.1)(@playwright/test@1.60.0)(@types/node@22.19.20)(react-dom@19.2.7(react@19.2.7))(react@19.2.7):
+  next@15.5.29(@babel/core@7.29.17)(@opentelemetry/api@1.9.1)(@playwright/test@1.66.0)(@types/node@22.19.20)(react-dom@19.2.7(react@19.2.7))(react@19.2.7):
     dependencies:
       '@next/env': 15.5.29
       '@swc/helpers': 0.5.15
@@ -6953,7 +6948,7 @@ snapshots:
       '@next/swc-win32-arm64-msvc': 15.5.29
       '@next/swc-win32-x64-msvc': 15.5.29
       '@opentelemetry/api': 1.9.1
-      '@playwright/test': 1.60.0
+      '@playwright/test': 1.66.0
       sharp: 0.35.6(@types/node@22.19.20)
     transitivePeerDependencies:
       - '@babel/core'
@@ -7141,13 +7136,11 @@ snapshots:
       exsolve: 1.0.8
       pathe: 2.0.3
 
-  playwright-core@1.60.0: {}
+  playwright-core@1.66.0: {}
 
-  playwright@1.60.0:
+  playwright@1.66.0:
     dependencies:
-      playwright-core: 1.60.0
-    optionalDependencies:
-      fsevents: 2.3.2
+      playwright-core: 1.66.0
 
   postcss-import@15.1.0(postcss@8.5.15):
     dependencies:
