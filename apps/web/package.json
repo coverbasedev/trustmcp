@@ -15,15 +15,16 @@
     "db:push": "prisma db push",
     "postinstall": "prisma generate"
   },
+  "//": "Next 16 removes next lint; Sentry 11 removes the root withSentryConfig export used by next.config.mjs.",
   "dependencies": {
     "@anthropic-ai/sdk": "^0.102.0",
-    "@auth/prisma-adapter": "^2.7.4",
+    "@auth/prisma-adapter": ">=2.11.3",
     "@browserbasehq/stagehand": "^3.5.0",
     "@prisma/client": "^6.1.0",
-    "@sentry/nextjs": "^10.0.0",
+    "@sentry/nextjs": ">=10.75.2 <11",
     "@trustmcp/sdk": "workspace:*",
-    "next": "^15.1.4",
-    "next-auth": "5.0.0-beta.25",
+    "next": ">=15.5.29 <16",
+    "next-auth": ">=5.0.0-beta.32",
     "nodemailer": "^7.0.7",
     "posthog-js": "^1.200.0",
     "prisma": "^6.1.0",
@@ -41,6 +42,7 @@
     "postcss": "^8.4.49",
     "tailwindcss": "^3.4.17",
     "typescript": "^5.7.3",
-    "vitest": "^2.1.8"
+    "vite": ">=6.4.6",
+    "vitest": ">=4.1.11"
   }
 }
