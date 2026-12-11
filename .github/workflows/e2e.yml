@@ -43,8 +43,7 @@ jobs:
       - name: Start network API (sqlite)
         working-directory: apps/network
         run: |
-          uv venv .venv
-          uv pip install --python .venv -e .
+          uv sync --locked --python 3.11
           TRUSTMCP_DATABASE_URL="sqlite:///./e2e.db" TRUSTMCP_SERVICE_TOKEN=$TRUSTMCP_SERVICE_TOKEN \
             nohup .venv/bin/uvicorn app.main:app --port 8000 > network.log 2>&1 &
           for i in $(seq 1 30); do curl -sf http://localhost:8000/health && break; sleep 1; done

@@ -18,7 +18,7 @@ It never scores, rates, or interprets evidence. Customers compute their own verd
 ## Run locally
 
 ```bash
-uv venv .venv && uv pip install --python .venv -e ".[dev]"
+uv sync --locked --extra dev
 source .venv/bin/activate
 python -m app.seed                       # seed the Acme production profile
 uvicorn app.main:app --reload --port 8000

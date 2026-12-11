@@ -29,7 +29,7 @@ being returned; a tampered response raises `SignatureError`.
 ## Run
 
 ```bash
-uv venv .venv && uv pip install --python .venv -e ".[dev]"
+uv sync --locked --extra dev
 export TRUSTMCP_NETWORK=http://localhost:8000
 export TRUSTMCP_KEYS='{"vnd_acme": "tmcp_live_..."}'   # from `python -m app.seed`
 uv run trustmcp-mcp

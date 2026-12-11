@@ -47,7 +47,7 @@ nothing changed. See [Continuous OSCAL](/customers/oscal-continuous).
 ## Run it
 
 ```bash
-cd mcp/python && uv venv .venv && uv pip install --python .venv -e ".[dev]"
+cd mcp/python && uv sync --locked --extra dev
 export TRUSTMCP_NETWORK=https://network.trustmcp.app
 export TRUSTMCP_KEYS='{"vnd_acme":"tmcp_live_..."}'
 uv run trustmcp-mcp

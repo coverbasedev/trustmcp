@@ -18,7 +18,7 @@ docker compose exec network python -m app.seed all   # seed Acme + Chime
 
 ```bash
 # Network API
-cd apps/network && uv venv .venv && uv pip install --python .venv -e ".[dev]"
+cd apps/network && uv sync --locked --extra dev
 .venv/bin/python -m app.seed
 .venv/bin/uvicorn app.main:app --port 8000
 
@@ -31,7 +31,7 @@ pnpm --filter @trustmcp/web dev
 ## Try the assessment loop
 
 ```bash
-cd mcp/python && uv venv .venv && uv pip install --python .venv -e ".[dev]"
+cd mcp/python && uv sync --locked --extra dev
 export TRUSTMCP_NETWORK=http://localhost:8000
 export TRUSTMCP_KEYS='{"vnd_acme":"tmcp_live_..."}'   # printed by the seed command
 python demo_assessment.py vnd_acme
