@@ -46,12 +46,39 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v5
-      - run: uv venv --python 3.11 .venv
-      - run: uv pip install --python .venv -e ".[dev]"
+      - run: uv sync --locked --python 3.11 --extra dev --extra postgres
       - name: Lint
         run: .venv/bin/ruff check app tests
       - name: Test
         run: .venv/bin/python -m pytest
+
+  network-image:
+    name: network API (docker image)
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: ci
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U postgres" --health-interval 5s
+          --health-timeout 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t network apps/network
+      - name: Boot the image against Postgres
+        run: |
+          docker run -d --name network --network host \
+            -e TRUSTMCP_ENVIRONMENT=production \
+            -e TRUSTMCP_DATABASE_URL=postgresql://postgres:ci@localhost:5432/postgres \
+            -e TRUSTMCP_SERVICE_TOKEN=ci-service-token \
+            -e TRUSTMCP_SIGNING_PRIVATE_KEY="$(openssl rand -base64 32)" \
+            network
+          curl -sf --retry 30 --retry-delay 1 --retry-all-errors http://localhost:8000/health \
+            || { docker logs network; exit 1; }
+      - name: Import the cron entrypoints
+        run: docker run --rm network python -c "import app.notify_expiring, app.provision_certs, app.sync_drive"
 
   mcp:
     name: MCP server + end-to-end (python)
@@ -62,8 +89,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v5
-      - run: uv venv --python 3.11 .venv
-      - run: uv pip install --python .venv -e ".[dev]"
+      - run: uv sync --locked --python 3.11 --extra dev
       - name: Lint
         run: .venv/bin/ruff check .
       - name: End-to-end assessment loop

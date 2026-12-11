@@ -17,8 +17,8 @@ See the [root README](README.md) for the monorepo map. In short:
 ```bash
 pnpm install
 # Python services use uv:
-cd apps/network && uv venv .venv && uv pip install --python .venv -e ".[dev]"
-cd ../../mcp/python && uv venv .venv && uv pip install --python .venv -e ".[dev]"
+cd apps/network && uv sync --locked --extra dev
+cd ../../mcp/python && uv sync --locked --extra dev
 # Full local stack:
 docker compose up --build
 ```

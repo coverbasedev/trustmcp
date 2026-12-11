@@ -88,12 +88,12 @@ docker compose exec network python -m app.seed all   # seed Acme + Chime Enterpr
 
 ```bash
 # 1) Network API
-cd apps/network && uv venv .venv && uv pip install --python .venv -e ".[dev]"
+cd apps/network && uv sync --locked --extra dev
 .venv/bin/python -m app.seed
 .venv/bin/uvicorn app.main:app --port 8000
 
 # 2) MCP assessment demo (uses the seed's Globex key)
-cd ../../mcp/python && uv venv .venv && uv pip install --python .venv -e ".[dev]"
+cd ../../mcp/python && uv sync --locked --extra dev
 TRUSTMCP_NETWORK=http://localhost:8000 TRUSTMCP_KEYS='{"vnd_acme":"tmcp_live_..."}' \
   python demo_assessment.py vnd_acme
 
