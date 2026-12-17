@@ -17,7 +17,7 @@ COPY app ./app
 COPY alembic ./alembic
 COPY alembic.ini ./alembic.ini
 COPY docker-entrypoint.sh ./docker-entrypoint.sh
-RUN pip install uv==0.13.5 && uv sync --locked --no-dev --no-editable --extra postgres && chmod +x ./docker-entrypoint.sh
+RUN pip install uv==0.13.5 && uv sync --locked --no-dev --no-editable --extra postgres --extra sentry && chmod +x ./docker-entrypoint.sh
 
 EXPOSE 8000
 # Health check honors $PORT (Render injects it); defaults to 8000 locally.
